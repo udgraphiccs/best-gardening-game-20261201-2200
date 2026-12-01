@@ -1,0 +1,55 @@
+/* Fernwick Seasons — layout and panels. Palette: fern green, clay, cream, gold. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #20301f; font-family: Georgia, 'Times New Roman', serif; color: #2c2417; }
+#app { display: flex; flex-direction: column; height: 100vh; background: linear-gradient(#bfe3a8, #e9f2c9 45%, #d9e8b0); }
+#topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 14px; background: #2f4a2a; color: #f6efcf; border-bottom: 3px solid #c9a24b; }
+#brand { font-size: 24px; font-weight: bold; letter-spacing: .5px; }
+#brandLeaf { color: #ffd968; }
+#seasonClock { display: flex; gap: 14px; font-size: 17px; background: #ffffff22; padding: 5px 12px; border-radius: 999px; }
+#dayLabel { font-weight: bold; color: #ffd968; }
+#purse { display: flex; align-items: center; gap: 12px; font-size: 16px; }
+#coinLabel { color: #ffd968; font-weight: bold; }
+#waterBar { display: inline-block; width: 86px; height: 11px; background: #12240f; border: 1px solid #9fd8ff; border-radius: 6px; vertical-align: middle; overflow: hidden; }
+#waterFill { display: block; height: 100%; width: 100%; background: linear-gradient(#8fd8ff, #2f9be8); }
+button { font-family: inherit; cursor: pointer; border-radius: 9px; border: 2px solid #7a5a22; background: #f6efcf; color: #2c2417; padding: 6px 10px; font-size: 14px; }
+button:hover { background: #ffeeb0; }
+#endDayBtn { background: #e8873a; color: #fff8e6; border-color: #8a4a12; font-weight: bold; font-size: 15px; }
+#layout { display: flex; flex: 1; gap: 8px; padding: 8px; min-height: 0; }
+.panel { width: 218px; flex: none; background: #fbf4d8ee; border: 2px solid #8a6d2f; border-radius: 14px; padding: 9px 10px; overflow-y: auto; box-shadow: 0 3px 10px #0003; }
+.panel h2 { font-size: 15px; margin: 6px 0 6px; color: #2f4a2a; border-bottom: 1px dashed #b89a4e; padding-bottom: 3px; }
+.toolBtn, .seedBtn, .buyBtn { display: block; width: 100%; text-align: left; margin: 5px 0; line-height: 1.25; }
+.toolBtn small, .seedBtn small { display: block; font-size: 11.5px; color: #6b5a33; }
+.seedBtn.selected, .toolBtn.selected { background: #bfe3a8; border-color: #2f7a2a; box-shadow: 0 0 0 2px #ffd968 inset; }
+.seedBtn .count, .basketRow .count { float: right; font-weight: bold; background: #2f4a2a; color: #ffd968; border-radius: 999px; padding: 0 7px; }
+.refill { background: #d9efff; }
+.sell { background: #ffd968; font-weight: bold; text-align: center; }
+#plotInfo { margin-top: 9px; background: #2f4a2a; color: #f6efcf; border-radius: 10px; padding: 8px; font-size: 13.5px; line-height: 1.4; min-height: 58px; }
+.hint { font-size: 12px; color: #6b5a33; line-height: 1.35; }
+#gardenWrap { position: relative; flex: 1; min-width: 0; border: 3px solid #7a5a22; border-radius: 16px; overflow: hidden; background: #a8d47e; box-shadow: 0 4px 14px #0004; }
+#garden { display: block; width: 100%; height: 100%; }
+#messageBar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8px; background: #2c2417dd; color: #ffeeb0; padding: 6px 16px; border-radius: 999px; font-size: 15px; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; }
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #1d2f1a99; }
+.overlay.hidden { display: none; }
+.card { background: #fbf4d8; border: 3px solid #c9a24b; border-radius: 18px; padding: 20px 26px; max-width: 560px; width: 88%; text-align: center; box-shadow: 0 10px 30px #0008; }
+.card h1 { margin: 2px 0 8px; color: #2f4a2a; font-size: 30px; }
+.tagline { font-style: italic; color: #7a5a22; font-size: 17px; margin: 0 0 8px; }
+.card p { font-size: 15px; line-height: 1.45; }
+.cropLegend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0; }
+.cropLegend span { background: #e9f2c9; border: 1px solid #8a6d2f; border-radius: 999px; padding: 3px 9px; font-size: 13px; }
+.bigBtn { display: block; width: 100%; margin: 8px 0; padding: 11px; font-size: 17px; font-weight: bold; background: #4d9b3a; color: #fff; border-color: #2f4a2a; }
+.bigBtn.alt { background: #e8873a; border-color: #8a4a12; }
+.basketRow, .rewardRow { display: flex; justify-content: space-between; padding: 3px 2px; font-size: 14px; border-bottom: 1px dotted #cbb26a; }
+.rewardRow.hot { background: #ffeeb0; font-weight: bold; border-radius: 6px; }
+.buyBtn { font-size: 13.5px; }
+.buyBtn:disabled { opacity: .45; cursor: not-allowed; }
+#statsBox { margin-top: 8px; font-size: 13px; background: #e9f2c9; border-radius: 10px; padding: 7px 9px; line-height: 1.5; }
+#calendarStrip { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: #2f4a2a; color: #f6efcf; border-top: 3px solid #c9a24b; }
+#calendarTitle { font-weight: bold; color: #ffd968; white-space: nowrap; }
+#calendarCells { display: flex; gap: 3px; flex: 1; }
+.calCell { flex: 1; text-align: center; font-size: 11px; padding: 3px 0 2px; border-radius: 6px; background: #ffffff22; line-height: 1.2; }
+.calCell.spring { background: #5da24e; } .calCell.summer { background: #d9a441; } .calCell.autumn { background: #b45f2e; }
+.calCell.today { outline: 3px solid #ffd968; font-weight: bold; color: #fff; }
+.calCell.past { opacity: .45; }
+#goalLabel { font-size: 13px; white-space: nowrap; }
+#dayEndBody, #seasonEndBody { text-align: left; font-size: 15px; line-height: 1.55; background: #fff8e0; border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.scoreBig { font-size: 26px; text-align: center; color: #2f4a2a; font-weight: bold; }

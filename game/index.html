@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernwick Seasons — a gardening game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brandLeaf">✿</span> Fernwick Seasons</div>
+    <div id="seasonClock">
+      <span id="dayLabel">Day 1 / 18</span>
+      <span id="seasonLabel">Spring</span>
+      <span id="forecastLabel">Sunny</span>
+    </div>
+    <div id="purse">
+      <span id="coinLabel">● 60 coins</span>
+      <span id="waterWrap">Water <span id="waterBar"><span id="waterFill"></span></span><span id="waterLabel">100</span></span>
+      <button id="pauseBtn" type="button">Pause (P)</button>
+      <button id="endDayBtn" type="button">End Day ▸ Sunset</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <aside id="toolPanel" class="panel">
+      <h2>Seed Pouch &amp; Tools</h2>
+      <div id="seedList"></div>
+      <button id="waterToolBtn" class="toolBtn" type="button">🫗 Watering Can <small>key W · 20 water</small></button>
+      <button id="refillBtn" class="toolBtn refill" type="button">Refill at Pump <small>key R · free</small></button>
+      <button id="harvestToolBtn" class="toolBtn" type="button">🧺 Harvest Basket <small>key H</small></button>
+      <div id="plotInfo">Select a plot in a bed.</div>
+      <p class="hint">Click a plot to use the chosen tool. Arrow keys move the plot cursor, Space uses the tool, E ends the day.</p>
+    </aside>
+
+    <section id="gardenWrap">
+      <canvas id="garden" width="920" height="620" aria-label="Fernwick garden beds"></canvas>
+      <div id="messageBar" role="status" aria-live="polite">Welcome to Fernwick.</div>
+
+      <div id="titleOverlay" class="overlay">
+        <div class="card">
+          <h1>✿ Fernwick Seasons ✿</h1>
+          <p class="tagline">Eighteen days. Four beds. One very thirsty garden.</p>
+          <p>Plant seeds, keep the soil damp, and harvest when each crop glows gold. Seasons change what the market pays — lettuce loves spring, tomatoes ripen rich in summer, pumpkins rule autumn. Dry soil stalls growth, so carry your watering can wisely.</p>
+          <div class="cropLegend">
+            <span>🥬 Velvet Lettuce · 2 days</span><span>🥕 Golden Carrot · 3 days</span>
+            <span>🍅 Ruby Tomato · 4 days</span><span>🎃 Moon Pumpkin · 6 days</span>
+          </div>
+          <button id="startBtn" type="button" class="bigBtn">Start New Season</button>
+          <button id="demoBtn" type="button" class="bigBtn alt">Demo Garden — pre-planted, Day 8</button>
+          <p class="hint">Mouse + keyboard · 1–4 seeds · W water · H harvest · R refill · E end day · P pause</p>
+        </div>
+      </div>
+
+      <div id="dayEndOverlay" class="overlay hidden">
+        <div class="card">
+          <h1 id="dayEndTitle">Sunset over Fernwick</h1>
+          <div id="dayEndBody"></div>
+          <button id="nextDayBtn" type="button" class="bigBtn">Begin Next Day ▸</button>
+        </div>
+      </div>
+
+      <div id="seasonEndOverlay" class="overlay hidden">
+        <div class="card">
+          <h1>Season Complete</h1>
+          <div id="seasonEndBody"></div>
+          <button id="restartBtn" type="button" class="bigBtn">Play Another Season</button>
+          <button id="restartDemoBtn" type="button" class="bigBtn alt">Restart Demo Garden</button>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay hidden">
+        <div class="card">
+          <h1>Paused</h1>
+          <p>The garden waits. Soil keeps its moisture while you rest.</p>
+          <button id="resumeBtn" type="button" class="bigBtn">Resume (P)</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="marketPanel" class="panel">
+      <h2>Harvest Basket</h2>
+      <div id="basketList"></div>
+      <button id="sellBtn" class="toolBtn sell" type="button">Sell Basket at Market</button>
+      <h2>Market — Buy Seeds</h2>
+      <div id="marketList"></div>
+      <h2>Season Rewards</h2>
+      <div id="rewardList"></div>
+      <div id="statsBox"></div>
+    </aside>
+  </main>
+
+  <footer id="calendarStrip">
+    <span id="calendarTitle">Season Calendar</span>
+    <div id="calendarCells"></div>
+    <span id="goalLabel">Goal: finish rich &amp; well-fed</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
